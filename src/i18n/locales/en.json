@@ -1,0 +1,155 @@
+{
+  "profile": {
+    "header": "My profile",
+    "section": {
+      "greeting": "Welcome, {{name}}!",
+      "allergyCount": "{{count}} allergies saved"
+    },
+    "menu": {
+      "historyTitle": "Analysis history",
+      "historyDescription": "Review every ingredient you've analyzed.",
+      "allergyTitle": "My allergies",
+      "allergyDescription": "Manage ingredients you need to avoid.",
+      "settingsTitle": "Settings",
+      "settingsDescription": "Switch languages or sign out safely."
+    },
+    "history": {
+      "title": "Analysis history",
+      "empty": "No analysis history yet.",
+      "error": "Failed to load your analysis history.",
+      "retry": "Reload",
+      "createdAt": "Analyzed on {{date}}"
+    },
+    "settings": {
+      "title": "Settings",
+      "language": {
+        "title": "Language",
+        "subtitle": "Pick a language and apply instantly.",
+        "options": {
+          "ko": "한국어",
+          "en": "English"
+        },
+        "descriptions": {
+          "ko": "See menus and guides in Korean.",
+          "en": "Use English across menus and guides."
+        },
+        "applied": "{{language}} applied",
+        "error": "We couldn't update the language. Please try again."
+      },
+      "logout": {
+        "title": "Log out",
+        "description": "Sign out from this device. You can sign back in anytime.",
+        "button": "Log out",
+        "loading": "Signing out...",
+        "confirmTitle": "Ready to log out?",
+        "confirmMessage": "You'll return to the sign-in screen and can reconnect with your Google account.",
+        "cancel": "Stay",
+        "errorTitle": "Log out failed",
+        "errorMessage": "We couldn't complete the log out. Please try again."
+      }
+    },
+    "addAllergy": {
+      "title": "Add allergy info",
+      "searchPlaceholder": "Search allergy ingredients",
+      "frequent": "Frequent allergies",
+      "selected": "Added allergies",
+      "selectedEmpty": "No allergies added yet.",
+      "customPrompt": "Not on the list?",
+      "customPlaceholder": "Enter manually",
+      "customButton": "Add",
+      "submit": "Done",
+      "remove": "Remove {{label}}",
+      "options": {
+        "egg": "Egg",
+        "milk": "Milk",
+        "peanut": "Peanut",
+        "wheat": "Wheat",
+        "potato": "Potato",
+        "shellfish": "Shellfish",
+        "soy": "Soy",
+        "fish": "Fish",
+        "sesame": "Sesame",
+        "buckwheat": "Buckwheat"
+      }
+    }
+  },
+  "result": {
+    "header": "Result",
+    "productName": "Product name",
+    "score": {
+      "title": "Safety score",
+      "description": "This product is {{score}}% safe."
+    },
+    "summary": {
+      "allergy": "Allergy {{count}} items",
+      "warning": "Warning {{count}} items"
+    },
+    "ingredients": {
+      "tabs": {
+        "all": "All ingredients",
+        "allergy": "Allergy",
+        "warning": "Caution"
+      },
+      "badges": {
+        "safe": "Safe",
+        "allergy": "Allergy",
+        "warning": "Warning"
+      },
+      "detailEmpty": "No additional details for this ingredient.",
+      "loading": "Loading ingredients...",
+      "error": "Failed to load ingredients.",
+      "empty": "No ingredients to show."
+    }
+  },
+  "navigation": {
+    "home": "Home",
+    "scan": "Scan",
+    "profile": "Profile"
+  },
+  "scan": {
+    "screen": {
+      "title": "Scan",
+      "subtitle": "Get ready to scan a product."
+    },
+    "preview": {
+      "title": "Image loaded",
+      "description": "Retake or pick another image if you need to."
+    },
+    "actionSheet": {
+      "title": "Start scanning",
+      "description": "Upload a photo or capture one now.",
+      "uploadTitle": "Upload photo",
+      "uploadDescription": "Choose an image from your gallery.",
+      "captureTitle": "Take photo",
+      "captureDescription": "Open the camera to capture now."
+    },
+    "library": {
+      "permissionTitle": "Photo access needed",
+      "permissionDescription": "Allow photo access to pick an image from your gallery."
+    },
+    "camera": {
+      "title": "Take a photo",
+      "preparing": "Preparing camera...",
+      "permissionTitle": "Camera permission needed",
+      "permissionDescription": "Please allow camera access in settings.",
+      "openSettings": "Open settings",
+      "noDevice": "Camera unavailable",
+      "noDeviceDescription": "Try again on a device with a camera."
+    },
+    "result": {
+      "title": "Extracted text",
+      "description": "Text recognized from your photo.",
+      "processing": "Reading text...",
+      "error": "Couldn't read text from this image.",
+      "empty": "No text detected yet. Try a clearer shot."
+    },
+    "submit": "Analyze",
+    "submitting": "Analyzing...",
+    "submitErrorTitle": "Analysis failed",
+    "submitErrorMessage": "We couldn't analyze this product right now. Please try again in a moment."
+  },
+  "common": {
+    "retry": "Retry",
+    "unknown": "Unknown"
+  }
+}
