@@ -73,6 +73,19 @@
       }
     }
   },
+  "home": {
+    "greeting": "{{name}}님, 안녕하세요!",
+    "subtitle": "최근 분석을 바로 확인해 보세요.",
+    "recentTitle": "최근 분석 기록",
+    "viewAll": "전체 보기",
+    "loading": "분석 기록을 불러오는 중이에요...",
+    "defaultName": "사용자",
+    "empty": {
+      "title": "아직 분석 기록이 없어요",
+      "description": "아래의 버튼을 눌러 성분 분석을 시작해보세요!"
+    },
+    "cta": "성분 분석 시작하기"
+  },
   "result": {
     "header": "분석 결과",
     "productName": "제품명",

@@ -95,10 +95,7 @@ export const LanguageSelector = ({
               ]}
             >
               <View
-                style={[
-                  styles.iconBox,
-                  selected && styles.iconBoxSelected,
-                ]}
+                style={[styles.iconBox, selected && styles.iconBoxSelected]}
               >
                 {renderIcon(option.icon, selected)}
               </View>

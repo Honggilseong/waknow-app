@@ -73,6 +73,19 @@
       }
     }
   },
+  "home": {
+    "greeting": "Hi, {{name}}!",
+    "subtitle": "Check your latest scans at a glance.",
+    "recentTitle": "Recent analysis",
+    "viewAll": "See all",
+    "loading": "Loading your history...",
+    "defaultName": "Guest",
+    "empty": {
+      "title": "No analyses yet",
+      "description": "Tap the button below to start an ingredient check."
+    },
+    "cta": "Start an analysis"
+  },
   "result": {
     "header": "Result",
     "productName": "Product name",

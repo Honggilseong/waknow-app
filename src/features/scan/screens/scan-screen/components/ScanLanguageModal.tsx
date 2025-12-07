@@ -43,9 +43,6 @@ export const ScanLanguageModal = ({
           <Text weight="bold" size="lg">
             {t('scan.language.modalTitle')}
           </Text>
-          <Text color="secondary" size="sm" style={styles.description}>
-            {t('scan.language.modalDescription')}
-          </Text>
 
           <View style={styles.options}>
             {options.map(option => {
@@ -67,12 +64,7 @@ export const ScanLanguageModal = ({
                     },
                   ]}
                 >
-                  <Text weight="semibold">
-                    {t(option.translationKey)}
-                  </Text>
-                  <Text color="secondary" size="sm">
-                    {t('scan.language.optionHint')}
-                  </Text>
+                  <Text weight="semibold">{t(option.translationKey)}</Text>
                 </Pressable>
               );
             })}

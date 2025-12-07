@@ -2,26 +2,21 @@ import { View, Image } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 import { Text } from '@/components/Text';
 import { useTranslation } from 'react-i18next';
+import { useAuthSession } from '@/features/auth/hooks/useAuthSession';
 
 const ProfileSection = () => {
   const { t } = useTranslation();
-  const userName = 'Hong';
-  const allergyCount = 3;
-
+  const { session } = useAuthSession();
+  const userName = session?.user.email || '';
   return (
     <View style={styles.container}>
-      <Image
-        source={{ uri: 'https://i.pravatar.cc/150?img=32' }}
-        style={styles.avatar}
-      />
-
       <View style={styles.textBox}>
         <Text size="xl" weight="bold">
           {t('profile.section.greeting', { name: userName })}
         </Text>
-        <Text size="sm" style={styles.subText} weight="medium">
+        {/* <Text size="sm" style={styles.subText} weight="medium">
           {t('profile.section.allergyCount', { count: allergyCount })}
-        </Text>
+        </Text> */}
       </View>
     </View>
   );

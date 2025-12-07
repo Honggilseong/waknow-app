@@ -14,7 +14,9 @@ export type AnalyzeIngredient = {
 
 export type AnalyzeResponse = {
   success?: boolean;
-  session?: unknown;
+  session?: {
+    id?: string;
+  };
   ingredients?: AnalyzeIngredient[];
   error?: string;
 };
