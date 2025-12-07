@@ -115,6 +115,25 @@
       "title": "Image loaded",
       "description": "Retake or pick another image if you need to."
     },
+    "language": {
+      "cardTitle": "Text language",
+      "cardDescription": "Pick the language of the text you're scanning.",
+      "cardSubtitle": "Scanning with {{language}}",
+      "choose": "Choose",
+      "change": "Change",
+      "notSelected": "No language selected",
+      "modalTitle": "Choose text language",
+      "modalDescription": "Select the text language for this photo. We'll reuse it next time.",
+      "optionHint": "Use this language for text recognition.",
+      "remember": "We remember your choice for future scans.",
+      "options": {
+        "english": "English",
+        "korean": "Korean",
+        "chinese": "Chinese",
+        "japanese": "Japanese",
+        "latin": "Latin"
+      }
+    },
     "actionSheet": {
       "title": "Start scanning",
       "description": "Upload a photo or capture one now.",
@@ -134,7 +153,8 @@
       "permissionDescription": "Please allow camera access in settings.",
       "openSettings": "Open settings",
       "noDevice": "Camera unavailable",
-      "noDeviceDescription": "Try again on a device with a camera."
+      "noDeviceDescription": "Try again on a device with a camera.",
+      "captureError": "Couldn't capture photo. Please try again."
     },
     "result": {
       "title": "Extracted text",

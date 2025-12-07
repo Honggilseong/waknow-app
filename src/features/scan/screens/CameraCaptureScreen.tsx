@@ -1,5 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, View, Linking } from 'react-native';
+import React, { useCallback, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  Linking,
+  Platform,
+  Pressable,
+  View,
+} from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import {
   Camera,
@@ -8,7 +14,8 @@ import {
 } from 'react-native-vision-camera';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { X } from 'phosphor-react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import { CaretLeftIcon } from 'phosphor-react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Text } from '@/components/Text';
@@ -22,33 +29,88 @@ const CameraCaptureScreen = ({ navigation }: Props) => {
   const cameraRef = useRef<Camera>(null);
   const [permission, setPermission] = useState<CameraPermissionStatus>();
   const [isCapturing, setIsCapturing] = useState(false);
+  const [captureError, setCaptureError] = useState<string | null>(null);
   const { t } = useTranslation();
 
-  useEffect(() => {
-    Camera.requestCameraPermission().then(setPermission);
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true;
+
+      const ensurePermission = async () => {
+        const status = Camera.getCameraPermissionStatus();
+
+        if (!isActive) {
+          return;
+        }
+
+        if (status === 'granted') {
+          setPermission(status);
+          return;
+        }
+
+        if (status === 'not-determined') {
+          const requested = await Camera.requestCameraPermission();
+          if (isActive) {
+            setPermission(requested);
+          }
+          return;
+        }
+
+        setPermission(status);
+      };
+
+      ensurePermission();
+
+      return () => {
+        isActive = false;
+      };
+    }, []),
+  );
+
+  const formatImageUri = useCallback((path: string) => {
+    if (Platform.OS === 'android') {
+      if (path.startsWith('content://')) {
+        return path;
+      }
+      return path.startsWith('file://') ? path : `file://${path}`;
+    }
+
+    if (Platform.OS === 'ios') {
+      return path.startsWith('file://') ? path : `file://${path}`;
+    }
+
+    return path;
   }, []);
 
   const handleTakePhoto = useCallback(async () => {
-    if (!cameraRef.current || !device || permission !== 'authorized') {
+    if (!cameraRef.current || !device || permission !== 'granted') {
+      setCaptureError(t('scan.camera.captureError'));
       return;
     }
 
     setIsCapturing(true);
+    setCaptureError(null);
     try {
       const photo = await cameraRef.current.takePhoto({
         enableShutterSound: true,
       });
-      const uri = photo.path.startsWith('file://')
-        ? photo.path
-        : `file://${photo.path}`;
+      const uri = formatImageUri(photo.path);
 
-      navigation.replace('ScanScreen', {
-        imageUri: uri,
+      navigation.reset({
+        index: 0,
+        routes: [
+          {
+            name: 'ScanScreen',
+            params: { imageUri: uri },
+          },
+        ],
       });
+    } catch {
+      setCaptureError(t('scan.camera.captureError'));
     } finally {
       setIsCapturing(false);
     }
-  }, [device, navigation, permission]);
+  }, [device, formatImageUri, navigation, permission, t]);
 
   const handleRequestPermission = useCallback(() => {
     Linking.openSettings();
@@ -67,7 +129,7 @@ const CameraCaptureScreen = ({ navigation }: Props) => {
     );
   }
 
-  if (permission && permission !== 'authorized') {
+  if (permission && permission !== 'granted') {
     return (
       <SafeAreaView
         style={[styles.fallback, { backgroundColor: theme.colors.background }]}
@@ -122,14 +184,18 @@ const CameraCaptureScreen = ({ navigation }: Props) => {
           <Pressable
             onPress={() => navigation.goBack()}
             style={({ pressed }) => [
-              styles.iconButton,
+              styles.backButton,
               {
                 opacity: pressed ? 0.8 : 1,
                 backgroundColor: theme.colors.background + '80',
               },
             ]}
           >
-            <X size={18} color={theme.colors.textPrimary} weight="bold" />
+            <CaretLeftIcon
+              size={20}
+              color={theme.colors.textPrimary}
+              weight="bold"
+            />
           </Pressable>
           <Text weight="semibold" style={styles.title}>
             {t('scan.camera.title')}
@@ -137,6 +203,14 @@ const CameraCaptureScreen = ({ navigation }: Props) => {
           <View style={styles.iconButton} />
         </View>
       </SafeAreaView>
+
+      {captureError ? (
+        <SafeAreaView edges={['bottom']} style={styles.errorContainer}>
+          <Text color="danger" weight="semibold" style={styles.errorText}>
+            {captureError}
+          </Text>
+        </SafeAreaView>
+      ) : null}
 
       <View style={styles.bottomBar}>
         <Pressable
@@ -222,8 +296,20 @@ const styles = StyleSheet.create(theme => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  backButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 36,
+    paddingHorizontal: theme.spacing.sm,
+    borderRadius: 18,
+  },
   title: {
     color: theme.colors.textPrimary,
+  },
+  backLabel: {
+    color: theme.colors.textPrimary,
+    marginLeft: 6,
   },
   fallback: {
     flex: 1,
@@ -242,6 +328,16 @@ const styles = StyleSheet.create(theme => ({
     color: '#fff',
   },
   permissionDescription: {
+    textAlign: 'center',
+  },
+  errorContainer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    padding: theme.spacing.md,
+  },
+  errorText: {
     textAlign: 'center',
   },
 }));

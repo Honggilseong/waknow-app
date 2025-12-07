@@ -115,6 +115,25 @@
       "title": "이미지를 불러왔어요",
       "description": "필요하면 다시 찍거나 다른 이미지를 선택해 주세요."
     },
+    "language": {
+      "cardTitle": "텍스트 언어",
+      "cardDescription": "인식할 텍스트의 언어를 선택해 주세요.",
+      "cardSubtitle": "{{language}}로 텍스트를 인식해요",
+      "choose": "선택하기",
+      "change": "변경",
+      "notSelected": "아직 언어를 선택하지 않았어요",
+      "modalTitle": "텍스트 언어 선택",
+      "modalDescription": "이 사진에 있는 텍스트의 언어를 골라 주세요. 다음에도 그대로 사용해요.",
+      "optionHint": "이 언어로 텍스트를 읽을게요.",
+      "remember": "다음 스캔에서도 같은 언어를 기억할게요.",
+      "options": {
+        "english": "영어",
+        "korean": "한국어",
+        "chinese": "중국어",
+        "japanese": "일본어",
+        "latin": "라틴어"
+      }
+    },
     "actionSheet": {
       "title": "스캔하기",
       "description": "이미지를 업로드하거나 바로 촬영할 수 있어요.",
@@ -134,7 +153,8 @@
       "permissionDescription": "설정에서 카메라 접근을 허용해 주세요.",
       "openSettings": "설정 열기",
       "noDevice": "카메라를 찾을 수 없어요",
-      "noDeviceDescription": "다른 기기에서 다시 시도해 주세요."
+      "noDeviceDescription": "다른 기기에서 다시 시도해 주세요.",
+      "captureError": "사진을 찍지 못했어요. 다시 시도해 주세요."
     },
     "result": {
       "title": "인식된 텍스트",

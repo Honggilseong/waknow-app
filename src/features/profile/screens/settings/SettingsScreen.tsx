@@ -116,7 +116,6 @@ export default SettingsScreen;
 
 const styles = StyleSheet.create(theme => ({
   container: {
-    padding: theme.spacing.lg,
     gap: theme.spacing.lg,
   },
   footerSpacing: {

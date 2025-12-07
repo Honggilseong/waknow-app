@@ -16,6 +16,17 @@ import {
 } from '@/features/common/screens/product-result/components/ingredients/mockData';
 import { AnalyzeIngredient } from '../../api/analyzeApi';
 import { AnalyzeLoadingModal } from './components/AnalyzeLoadingModal';
+import { ScanLanguageSelector } from './components/ScanLanguageSelector';
+import { ScanLanguageModal } from './components/ScanLanguageModal';
+import {
+  SCAN_LANGUAGE_OPTIONS,
+  ScanLanguageOption,
+  getLanguageById,
+} from './constants/scanLanguages';
+import {
+  getStoredScanLanguage,
+  storeScanLanguage,
+} from './storage/scanLanguageStorage';
 
 const ScanScreen = () => {
   const route = useAppRoute<'ScanScreen'>();
@@ -23,6 +34,10 @@ const ScanScreen = () => {
   const [recognizedText, setRecognizedText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedLanguage, setSelectedLanguage] =
+    useState<ScanLanguageOption | null>(null);
+  const [isLanguageModalVisible, setIsLanguageModalVisible] = useState(false);
+  const [isLoadingLanguage, setIsLoadingLanguage] = useState(true);
   const { t } = useTranslation();
   const navigation = useAppNavigation();
   const { mutate: analyze, isPending: isSubmitting } = useAnalyzeMutation();
@@ -41,6 +56,50 @@ const ScanScreen = () => {
 
     return imageUri;
   }, [imageUri]);
+
+  useEffect(() => {
+    let isActive = true;
+
+    const loadStoredLanguage = async () => {
+      try {
+        const stored = await getStoredScanLanguage();
+        if (!isActive) {
+          return;
+        }
+
+        const option = getLanguageById(stored);
+        if (option) {
+          setSelectedLanguage(option);
+        }
+      } finally {
+        if (isActive) {
+          setIsLoadingLanguage(false);
+        }
+      }
+    };
+
+    loadStoredLanguage();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!normalizedPath || isLoadingLanguage) {
+      return;
+    }
+
+    if (!selectedLanguage) {
+      setIsLanguageModalVisible(true);
+    }
+  }, [isLoadingLanguage, normalizedPath, selectedLanguage]);
+
+  useEffect(() => {
+    if (!normalizedPath) {
+      setIsLanguageModalVisible(false);
+    }
+  }, [normalizedPath]);
 
   const normalizeIngredientType = (type?: string): IngredientType => {
     if (type === 'danger' || type === 'warning' || type === 'safe') {
@@ -122,21 +181,22 @@ const ScanScreen = () => {
   ]);
 
   useEffect(() => {
-    if (!normalizedPath) {
+    if (!normalizedPath || !selectedLanguage) {
       setRecognizedText('');
       setError(null);
+      setIsProcessing(false);
       return;
     }
 
     let isCancelled = false;
     setIsProcessing(true);
     setError(null);
-    TextRecognition.recognize(normalizedPath)
+    setRecognizedText('');
+    TextRecognition.recognize(normalizedPath, selectedLanguage.script)
       .then(result => {
         if (isCancelled) {
           return;
         }
-        console.log(result.blocks);
         setRecognizedText(result.text.trim());
       })
       .catch(() => {
@@ -156,18 +216,32 @@ const ScanScreen = () => {
     return () => {
       isCancelled = true;
     };
-  }, [normalizedPath, t]);
+  }, [normalizedPath, selectedLanguage, t]);
+
+  const handleSelectLanguage = useCallback(
+    async (option: ScanLanguageOption) => {
+      setSelectedLanguage(option);
+      setIsLanguageModalVisible(false);
+      await storeScanLanguage(option.id);
+    },
+    [],
+  );
 
   return (
     <>
       <ScrollView contentContainerStyle={styles.content}>
-        <Header title="Scan" />
+        <Header title={t('scan.screen.title')} />
         {imageUri ? (
           <View style={styles.loadedContainer}>
             <ScanPreview
               imageUri={imageUri}
               title={t('scan.preview.title')}
               description={t('scan.preview.description')}
+            />
+
+            <ScanLanguageSelector
+              selectedLanguage={selectedLanguage}
+              onPressChange={() => setIsLanguageModalVisible(true)}
             />
 
             <ScanResultCard
@@ -186,6 +260,14 @@ const ScanScreen = () => {
       <AnalyzeLoadingModal
         visible={isSubmitting}
         message={t('scan.submitting')}
+      />
+
+      <ScanLanguageModal
+        visible={isLanguageModalVisible}
+        selectedLanguageId={selectedLanguage?.id ?? null}
+        options={SCAN_LANGUAGE_OPTIONS}
+        onSelect={handleSelectLanguage}
+        onRequestClose={() => setIsLanguageModalVisible(false)}
       />
     </>
   );

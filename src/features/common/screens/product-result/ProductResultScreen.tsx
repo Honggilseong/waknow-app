@@ -69,7 +69,7 @@ export const ProductResultScreen = () => {
 
   return (
     <ScrollView
-      stickyHeaderIndices={[3]}
+      stickyHeaderIndices={[4]}
       contentContainerStyle={styles.container}
     >
       <Header title={t('result.header')} showBackButton />

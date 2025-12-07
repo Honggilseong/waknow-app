@@ -105,10 +105,7 @@ const AddAllergyScreen = () => {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Header
-        title={t('profile.addAllergy.title')}
-        showBackButton
-      />
+      <Header title={t('profile.addAllergy.title')} showBackButton />
 
       <AllergySearchInput value={searchTerm} onChange={setSearchTerm} />
 
@@ -153,7 +150,6 @@ export default AddAllergyScreen;
 
 const styles = StyleSheet.create(theme => ({
   container: {
-    padding: theme.spacing.lg,
     gap: theme.spacing.lg,
   },
   title: {

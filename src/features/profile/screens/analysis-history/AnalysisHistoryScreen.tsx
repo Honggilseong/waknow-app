@@ -22,7 +22,6 @@ const AnalysisHistoryScreen = () => {
   const handlePressItem = (id: string) => {
     navigation.push('ProductResultScreen', { sessionId: id });
   };
-
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Header title={t('profile.history.title')} showBackButton />
@@ -64,7 +63,6 @@ const styles = StyleSheet.create(theme => ({
   container: {
     flexGrow: 1,
     gap: theme.spacing.md,
-    padding: theme.spacing.lg,
     paddingBottom: theme.spacing.xl,
   },
   center: {

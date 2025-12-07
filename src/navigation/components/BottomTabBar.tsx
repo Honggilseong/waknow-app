@@ -11,6 +11,7 @@ import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { HouseIcon, QrCodeIcon, UserIcon } from 'phosphor-react-native';
 import { useTranslation } from 'react-i18next';
+import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import {
   BottomSheetBackdrop,
   BottomSheetModal,
@@ -41,6 +42,18 @@ export const BottomTabBar = ({
     ScanStack: 'navigation.scan',
     ProfileStack: 'navigation.profile',
   };
+
+  const isCameraCaptureScreen = useMemo(() => {
+    const focusedTab = state.routes[state.index];
+    if (focusedTab?.name !== 'ScanStack') {
+      return false;
+    }
+
+    const nestedRouteName =
+      getFocusedRouteNameFromRoute(focusedTab) ?? 'ScanScreen';
+
+    return nestedRouteName === 'CameraCapture';
+  }, [state]);
 
   const openSheet = () => {
     bottomSheetRef.current?.present();
@@ -112,6 +125,10 @@ export const BottomTabBar = ({
       } as never,
     );
   };
+
+  if (isCameraCaptureScreen) {
+    return null;
+  }
 
   return (
     <>
