@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0C80B921A6F3F58F76C31292 /* libPods-waknow.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-waknow.a */; };
+		0D3C8BC92EE6DE0C00107742 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0D3C8BC82EE6DE0C00107742 /* StoreKit.framework */; };
 		0DD88D142EE2FE97000A1873 /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 0DD88D132EE2FE97000A1873 /* Config.xcconfig */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
@@ -16,6 +17,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0D3C8BC82EE6DE0C00107742 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		0D8338D22EE6CFFD00A1F0FA /* waknow.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = waknow.entitlements; path = waknow/waknow.entitlements; sourceTree = "<group>"; };
 		0DD88D132EE2FE97000A1873 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* waknow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = waknow.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = waknow/Images.xcassets; sourceTree = "<group>"; };
@@ -35,6 +38,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0C80B921A6F3F58F76C31292 /* libPods-waknow.a in Frameworks */,
+				0D3C8BC92EE6DE0C00107742 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -44,6 +48,7 @@
 		13B07FAE1A68108700A75B9A /* waknow */ = {
 			isa = PBXGroup;
 			children = (
+				0D8338D22EE6CFFD00A1F0FA /* waknow.entitlements */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -56,6 +61,7 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				0D3C8BC82EE6DE0C00107742 /* StoreKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-waknow.a */,
 			);
@@ -263,6 +269,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = waknow/waknow.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TSC84NW5S7;
 				ENABLE_BITCODE = NO;
@@ -293,6 +300,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = waknow/waknow.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = TSC84NW5S7;
 				INFOPLIST_FILE = waknow/Info.plist;

@@ -1,12 +1,25 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Button, Card, CommonSafeArea, Text } from '@/components';
+import { useAppleSignIn } from '../hooks/useAppleSignIn';
 import { useGoogleSignIn } from '../hooks/useGoogleSignIn';
 
 const LoginScreen = () => {
-  const { signInWithGoogle, isLoading, error } = useGoogleSignIn();
+  const {
+    signInWithGoogle,
+    isLoading: isGoogleLoading,
+    error: googleError,
+  } = useGoogleSignIn();
+  const {
+    signInWithApple,
+    isLoading: isAppleLoading,
+    error: appleError,
+  } = useAppleSignIn();
+
+  const isLoading = isGoogleLoading || isAppleLoading;
+  const error = useMemo(() => appleError ?? googleError, [appleError, googleError]);
 
   return (
     <CommonSafeArea>
@@ -42,6 +55,13 @@ const LoginScreen = () => {
             disabled={isLoading}
             style={styles.button}
             testID="google-signin-button"
+          />
+          <Button
+            title={isAppleLoading ? 'Connecting...' : 'Continue with Apple'}
+            onPress={signInWithApple}
+            disabled={isLoading}
+            style={styles.button}
+            testID="apple-signin-button"
           />
         </Card>
 
