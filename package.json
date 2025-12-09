@@ -44,7 +44,7 @@
     "react-native-image-crop-picker": "^0.51.1",
     "react-native-image-picker": "^8.2.1",
     "react-native-localize": "^3.6.0",
-    "react-native-nitro-modules": "^0.31.9",
+    "react-native-nitro-modules": "^0.31.10",
     "react-native-pager-view": "^7.0.1",
     "react-native-reanimated": "^4.2.0",
     "react-native-safe-area-context": "^5.5.2",

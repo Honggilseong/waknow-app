@@ -1,12 +1,20 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 import { Button, Card, CommonSafeArea, Text } from '@/components';
 import { useAppleSignIn } from '../hooks/useAppleSignIn';
 import { useGoogleSignIn } from '../hooks/useGoogleSignIn';
+import { AuthStackParamList } from '@/navigation/types';
 
 const LoginScreen = () => {
+  const { t } = useTranslation();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<AuthStackParamList, 'Login'>>();
+
   const {
     signInWithGoogle,
     isLoading: isGoogleLoading,
@@ -19,7 +27,18 @@ const LoginScreen = () => {
   } = useAppleSignIn();
 
   const isLoading = isGoogleLoading || isAppleLoading;
-  const error = useMemo(() => appleError ?? googleError, [appleError, googleError]);
+  const error = useMemo(
+    () => appleError ?? googleError,
+    [appleError, googleError],
+  );
+
+  const handleOpenTerms = useCallback(() => {
+    navigation.navigate('TermsOfService');
+  }, [navigation]);
+
+  const handleOpenPrivacy = useCallback(() => {
+    navigation.navigate('PrivacyPolicy');
+  }, [navigation]);
 
   return (
     <CommonSafeArea>
@@ -29,13 +48,13 @@ const LoginScreen = () => {
             WaKnow
           </Text>
           <Text size="lg" muted style={styles.subtitle}>
-            Know what goes into every product you use.
+            {t('auth.login.headline')}
           </Text>
         </View>
 
         <Card style={styles.card}>
           <Text size="lg" weight="semibold" style={styles.cardTitle}>
-            Sign in to continue
+            {t('auth.login.cardTitle')}
           </Text>
 
           {error ? (
@@ -50,14 +69,22 @@ const LoginScreen = () => {
           ) : null}
 
           <Button
-            title={isLoading ? 'Connecting...' : 'Continue with Google'}
+            title={
+              isGoogleLoading
+                ? t('auth.login.google.connecting')
+                : t('auth.login.google.continue')
+            }
             onPress={signInWithGoogle}
             disabled={isLoading}
             style={styles.button}
             testID="google-signin-button"
           />
           <Button
-            title={isAppleLoading ? 'Connecting...' : 'Continue with Apple'}
+            title={
+              isAppleLoading
+                ? t('auth.login.apple.connecting')
+                : t('auth.login.apple.continue')
+            }
             onPress={signInWithApple}
             disabled={isLoading}
             style={styles.button}
@@ -66,7 +93,27 @@ const LoginScreen = () => {
         </Card>
 
         <Text size="xs" muted style={styles.footer}>
-          By continuing, you agree to the WaKnow terms and privacy policy.
+          {t('auth.login.footer.prefix')}{' '}
+          <Text
+            size="xs"
+            weight="semibold"
+            color="secondary"
+            onPress={handleOpenTerms}
+            style={styles.link}
+          >
+            {t('auth.login.footer.terms')}
+          </Text>{' '}
+          {t('auth.login.footer.connector')}{' '}
+          <Text
+            size="xs"
+            weight="semibold"
+            color="secondary"
+            onPress={handleOpenPrivacy}
+            style={styles.link}
+          >
+            {t('auth.login.footer.privacy')}
+          </Text>
+          {t('auth.login.footer.suffix')}
         </Text>
       </View>
     </CommonSafeArea>
@@ -101,6 +148,9 @@ const styles = StyleSheet.create(theme => ({
   footer: {
     textAlign: 'center',
     lineHeight: 18,
+  },
+  link: {
+    textDecorationLine: 'underline',
   },
 }));
 

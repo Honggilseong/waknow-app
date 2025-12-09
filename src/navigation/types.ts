@@ -17,6 +17,7 @@ export type HomeStackParamList = {
   HomeScreen: undefined;
   ProductResultScreen: ProductResultParams;
   ProfileScreen: undefined;
+  PremiumScreen: undefined;
 };
 
 export type ProfileStackParamList = {
@@ -34,6 +35,8 @@ export type ScanStackParamList = {
 
 export type AuthStackParamList = {
   Login: undefined;
+  TermsOfService: undefined;
+  PrivacyPolicy: undefined;
 };
 
 export type RootTabParamList = {

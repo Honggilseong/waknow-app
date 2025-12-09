@@ -1,16 +1,22 @@
 import React, { useMemo } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { useTranslation } from 'react-i18next';
-import { BellSimpleRingingIcon, UserIcon } from 'phosphor-react-native';
+import {
+  BellSimpleRingingIcon,
+  PlusIcon,
+  UserIcon,
+} from 'phosphor-react-native';
 
 import { Text } from '@/components';
 import { useAuthSession } from '@/features/auth/hooks/useAuthSession';
+// import { useAppNavigation } from '@/navigation/hooks';
 
 export const HomeHero = () => {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const { session } = useAuthSession();
+  // const navigation = useAppNavigation();
 
   const displayName = useMemo(() => {
     const email = session?.user?.email;
@@ -22,6 +28,10 @@ export const HomeHero = () => {
     }
     return t('home.defaultName');
   }, [session?.user?.email, t]);
+
+  // const handleOpenPremium = () => {
+  //   navigation.navigate('PremiumScreen' as never);
+  // };
 
   return (
     <View style={styles.hero}>
@@ -38,11 +48,22 @@ export const HomeHero = () => {
         </Text>
       </View>
 
-      <View style={styles.badge}>
-        <BellSimpleRingingIcon
-          size={22}
-          color={theme.colors.textSecondary}
-        />
+      <View style={styles.actions}>
+        <View style={styles.badge}>
+          <BellSimpleRingingIcon size={22} color={theme.colors.textSecondary} />
+        </View>
+
+        {/* <Pressable
+          accessibilityRole="button"
+          onPress={handleOpenPremium}
+          hitSlop={8}
+          style={({ pressed }) => [
+            styles.badge,
+            pressed && styles.badgePressed,
+          ]}
+        >
+          <PlusIcon size={20} color={theme.colors.textPrimary} />
+        </Pressable> */}
       </View>
     </View>
   );
@@ -66,9 +87,16 @@ const styles = StyleSheet.create(theme => ({
     flex: 1,
     gap: 4,
   },
+  actions: {
+    flexDirection: 'row',
+    gap: theme.spacing.xs,
+  },
   badge: {
     padding: theme.spacing.sm,
     borderRadius: theme.radius.md,
     backgroundColor: theme.colors.card,
+  },
+  badgePressed: {
+    opacity: 0.85,
   },
 }));

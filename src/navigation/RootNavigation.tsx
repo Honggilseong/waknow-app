@@ -16,6 +16,8 @@ import {
 import LoginScreen from '@/features/auth/screens/LoginScreen';
 import { useAuthSession } from '@/features/auth/hooks/useAuthSession';
 import { useSyncProfileOnAuth } from '@/features/auth/hooks/useSyncProfileOnAuth';
+import TermsOfServiceScreen from '@/features/auth/screens/TermsOfServiceScreen';
+import PrivacyPolicyScreen from '@/features/auth/screens/PrivacyPolicyScreen';
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 const RootStack = createNativeStackNavigator<RootStackParamList>();
@@ -50,6 +52,11 @@ const MainTabs = () => {
 const AuthRoutes = () => (
   <AuthStack.Navigator screenOptions={{ headerShown: false }}>
     <AuthStack.Screen name="Login" component={LoginScreen} />
+    <AuthStack.Screen
+      name="TermsOfService"
+      component={TermsOfServiceScreen}
+    />
+    <AuthStack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
   </AuthStack.Navigator>
 );
 

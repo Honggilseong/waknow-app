@@ -1,4 +1,31 @@
 {
+  "auth": {
+    "login": {
+      "headline": "Know what goes into every product you use.",
+      "cardTitle": "Sign in to continue",
+      "google": {
+        "continue": "Continue with Google",
+        "connecting": "Connecting..."
+      },
+      "apple": {
+        "continue": "Continue with Apple",
+        "connecting": "Connecting..."
+      },
+      "footer": {
+        "prefix": "By continuing, you agree to the",
+        "terms": "Terms of Service",
+        "connector": "and",
+        "privacy": "Privacy Policy",
+        "suffix": " for WaKnow."
+      }
+    },
+    "terms": {
+      "title": "Terms of Service"
+    },
+    "privacy": {
+      "title": "Privacy Policy"
+    }
+  },
   "profile": {
     "header": "My profile",
     "section": {
@@ -85,6 +112,35 @@
       "description": "Tap the button below to start an ingredient check."
     },
     "cta": "Start an analysis"
+  },
+  "premium": {
+    "title": "Premium",
+    "headline": "Upgrade for richer checks",
+    "subHeadline": "Faster verification and more results per day.",
+    "description": {
+      "line1": "Monthly premium unlocks all features at a fair price.",
+      "line2": "See up to {{count}} results daily without limits."
+    },
+    "features": {
+      "results": "Up to {{count}} result views per day",
+      "history": "Keeps every analysis history securely"
+    },
+    "cta": {
+      "subscribe": "Start subscription",
+      "processing": "Processing..."
+    },
+    "status": {
+      "verifying": "Verifying your receipt...",
+      "verified": "Subscription activated.",
+      "active": "Premium benefits are ready to use."
+    },
+    "errors": {
+      "missingUser": "Please sign in to complete the purchase.",
+      "missingReceipt": "We could not read the purchase receipt.",
+      "verification": "Verification failed. Please try again shortly.",
+      "cancelled": "Purchase was cancelled.",
+      "generic": "We couldn't finish the subscription. Please retry."
+    }
   },
   "result": {
     "header": "Result",
