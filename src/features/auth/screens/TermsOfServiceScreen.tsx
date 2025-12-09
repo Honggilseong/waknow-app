@@ -43,9 +43,18 @@ const koreanSections: Section[] = [
         text: '2. 회사는 다음 각 호에 해당하는 사항에 대해 책임을 지지 않습니다.',
       },
       { text: '- 분석 정보의 오류, 불완전성 또는 누락', isSubItem: true },
-      { text: '- 사용자의 오해, 오사용, 잘못된 의존으로 인한 결과', isSubItem: true },
-      { text: '- 분석 결과를 기반으로 한 사용자 또는 제3자의 모든 행위 및 그 결과', isSubItem: true },
-      { text: '- 제3자 데이터, 외부 시스템, AI 모델의 부정확성으로 인한 결과', isSubItem: true },
+      {
+        text: '- 사용자의 오해, 오사용, 잘못된 의존으로 인한 결과',
+        isSubItem: true,
+      },
+      {
+        text: '- 분석 결과를 기반으로 한 사용자 또는 제3자의 모든 행위 및 그 결과',
+        isSubItem: true,
+      },
+      {
+        text: '- 제3자 데이터, 외부 시스템, AI 모델의 부정확성으로 인한 결과',
+        isSubItem: true,
+      },
       {
         text: '- 서버 점검, 통신 장애, 시스템 오류, 천재지변 기타 불가항력적 사유로 인한 서비스 중단 또는 장애',
         isSubItem: true,
@@ -138,8 +147,14 @@ const koreanSections: Section[] = [
       },
       { text: '3. 사용자가 제공한 데이터는 다음과 같이 활용될 수 있습니다.' },
       { text: '   - 실시간 또는 비동기 분석 기능 제공', isSubItem: true },
-      { text: '   - 오류 개선, 알고리즘 개선, 서비스 품질 향상', isSubItem: true },
-      { text: '   - 익명화·비식별화된 형태로 AI 모델 및 분석 로직 성능 향상', isSubItem: true },
+      {
+        text: '   - 오류 개선, 알고리즘 개선, 서비스 품질 향상',
+        isSubItem: true,
+      },
+      {
+        text: '   - 익명화·비식별화된 형태로 AI 모델 및 분석 로직 성능 향상',
+        isSubItem: true,
+      },
       {
         text: '4. 회사는 개인 식별이 가능한 원본 데이터 자체를 외부에 판매하거나, 외부 AI 모델 학습 데이터로 제공하지 않습니다.',
       },
@@ -198,7 +213,7 @@ const englishSections: Section[] = [
         text: '2. All information provided by the App is for information purposes only and is not medical, nutritional, professional advice, or diagnosis.',
       },
       {
-        text: '3. Users must not use the App's information to make decisions regarding health conditions, diagnoses, treatments, or whether to take or stop taking any medication.',
+        text: "3. Users must not use the App's information to make decisions regarding health conditions, diagnoses, treatments, or whether to take or stop taking any medication.",
       },
       {
         text: '4. The company assumes no medical, professional, or legal liability in relation to the information provided by the App.',
@@ -214,13 +229,22 @@ const englishSections: Section[] = [
       {
         text: '2. The company shall not be liable for any of the following:',
       },
-      { text: '   - Errors, incompleteness, or omissions in the analysis information', isSubItem: true },
-      { text: '   - Any misunderstanding, misuse, or undue reliance by users', isSubItem: true },
+      {
+        text: '   - Errors, incompleteness, or omissions in the analysis information',
+        isSubItem: true,
+      },
+      {
+        text: '   - Any misunderstanding, misuse, or undue reliance by users',
+        isSubItem: true,
+      },
       {
         text: '   - Any actions taken by users or third parties based on the analysis results, or any consequences thereof',
         isSubItem: true,
       },
-      { text: '   - Inaccuracies arising from third-party data, external systems, or AI models', isSubItem: true },
+      {
+        text: '   - Inaccuracies arising from third-party data, external systems, or AI models',
+        isSubItem: true,
+      },
       {
         text: '   - Service interruption or malfunction caused by server maintenance, communication failures, system errors, natural disasters, or other force majeure events',
         isSubItem: true,
@@ -245,10 +269,10 @@ const englishSections: Section[] = [
         text: '1. Payments for paid features and subscription products within the App are processed through the in-app purchase systems of the Apple App Store or Google Play Store.',
       },
       {
-        text: '2. The company does not directly access users' payment details (such as credit card numbers); such information is managed by the respective stores.',
+        text: "2. The company does not directly access users' payment details (such as credit card numbers); such information is managed by the respective stores.",
       },
       {
-        text: '3. Unless the user explicitly cancels the subscription through the store, the subscription may be automatically renewed in accordance with the store's policies.',
+        text: "3. Unless the user explicitly cancels the subscription through the store, the subscription may be automatically renewed in accordance with the store's policies.",
       },
       { text: 'Refund policy' },
       {
@@ -258,11 +282,11 @@ const englishSections: Section[] = [
         text: '2. Users who wish to request a refund must do so via the customer support channels of the relevant store.',
       },
       {
-        text: '3. The company shall not be liable for the store's decisions on refund approval or denial, any delays in processing, or changes to the store's refund policy.',
+        text: "3. The company shall not be liable for the store's decisions on refund approval or denial, any delays in processing, or changes to the store's refund policy.",
       },
       { text: 'Subscription status and continuation' },
       {
-        text: '1. The user's subscription status is determined based on receipt validation provided by each store and the company's server-side verification logic.',
+        text: "1. The user's subscription status is determined based on receipt validation provided by each store and the company's server-side verification logic.",
       },
       {
         text: '2. Subscriptions may end or change due to payment failures, auto-renewal failures, changes in store policies, issues with payment methods, or similar reasons, and the company assumes no liability in such cases.',
@@ -287,7 +311,7 @@ const englishSections: Section[] = [
         isSubItem: true,
       },
       {
-        text: '3) Reselling the App or its analysis results, or using them to provide commercial services to third parties without the company's prior written consent',
+        text: "3) Reselling the App or its analysis results, or using them to provide commercial services to third parties without the company's prior written consent",
         isSubItem: true,
       },
       {
@@ -295,7 +319,7 @@ const englishSections: Section[] = [
         isSubItem: true,
       },
       {
-        text: '2. If a user violates this Article, the company may, without prior notice, restrict service use, suspend the user's account, or delete data.',
+        text: "2. If a user violates this Article, the company may, without prior notice, restrict service use, suspend the user's account, or delete data.",
       },
       {
         text: '3. The company shall not be liable for any damages arising from such restrictions or measures.',
@@ -311,15 +335,26 @@ const englishSections: Section[] = [
       {
         text: '2. The App does not request personal information that is not necessary for service provision (such as resident registration numbers, financial information, or medical records).',
       },
-      { text: '3. Data provided by users may be used for the following purposes:' },
-      { text: '   - Providing real-time or asynchronous analysis features', isSubItem: true },
-      { text: '   - Improving error handling, algorithms, and overall service quality', isSubItem: true },
-      { text: '   - Enhancing AI models and analysis logic in an anonymized and de-identified form', isSubItem: true },
+      {
+        text: '3. Data provided by users may be used for the following purposes:',
+      },
+      {
+        text: '   - Providing real-time or asynchronous analysis features',
+        isSubItem: true,
+      },
+      {
+        text: '   - Improving error handling, algorithms, and overall service quality',
+        isSubItem: true,
+      },
+      {
+        text: '   - Enhancing AI models and analysis logic in an anonymized and de-identified form',
+        isSubItem: true,
+      },
       {
         text: '4. The company does not sell personally identifiable raw data or provide it as training data to external AI models.',
       },
       {
-        text: '5. Unless there is a statutory retention obligation, when a user deletes a session or account, related data will be deleted or de-identified in accordance with the company's internal policies.',
+        text: "5. Unless there is a statutory retention obligation, when a user deletes a session or account, related data will be deleted or de-identified in accordance with the company's internal policies.",
       },
     ],
   },
@@ -354,7 +389,9 @@ const englishSections: Section[] = [
   {
     title: 'Governing Law and Jurisdiction',
     items: [
-      { text: '1. These Terms shall be governed by and construed in accordance with the laws of the Republic of Korea.' },
+      {
+        text: '1. These Terms shall be governed by and construed in accordance with the laws of the Republic of Korea.',
+      },
       {
         text: '2. Any disputes arising between the company and users in connection with the use of the service shall be brought before the court having jurisdiction under applicable laws such as the Civil Procedure Act of the Republic of Korea, which shall have exclusive jurisdiction as the court of first instance.',
       },
@@ -394,9 +431,7 @@ const TermsOfServiceScreen = () => {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.group}>
-          <Text size="md" muted>
-            {appLabel}
-          </Text>
+          <Text muted>{appLabel}</Text>
           {sections.map(renderSection)}
         </View>
       </ScrollView>

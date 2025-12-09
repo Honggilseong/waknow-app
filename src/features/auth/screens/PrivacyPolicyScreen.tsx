@@ -61,7 +61,9 @@ const koreanSections: Section[] = [
       { text: '1) 식품 성분 분석 및 결과 제공' },
       { text: '2) 구독 여부 및 이용권한 검증, 유료 기능 제공' },
       { text: '3) 서비스 개선, 오류 분석, 안정성 향상' },
-      { text: '4) 익명화·비식별화된 데이터에 대한 통계 분석 및 내부 AI/알고리즘 성능 향상' },
+      {
+        text: '4) 익명화·비식별화된 데이터에 대한 통계 분석 및 내부 AI/알고리즘 성능 향상',
+      },
     ],
   },
   {
@@ -94,16 +96,27 @@ const koreanSections: Section[] = [
         text: '2. 다만, 다음의 경우는 예외로 할 수 있습니다.',
       },
       { text: '1) 사용자가 사전에 명시적으로 동의한 경우', isSubItem: true },
-      { text: '2) 수사기관·법원 등의 적법한 절차에 따른 요청이 있는 경우', isSubItem: true },
+      {
+        text: '2) 수사기관·법원 등의 적법한 절차에 따른 요청이 있는 경우',
+        isSubItem: true,
+      },
     ],
   },
   {
     title: '개인정보의 처리 방식 및 안전성 확보 조치',
     items: [
-      { text: '1. 모든 데이터는 전송 시 HTTPS 등 암호화 통신을 통해 보호됩니다.' },
-      { text: '2. 회사는 내부 접근 권한을 최소화하여, 운영에 필요한 인원에 한해서만 데이터 접근을 허용합니다.' },
-      { text: '3. 회사는 사용자의 생체 정보, 건강 진단서, 주민등록번호 등 민감 정보를 수집하지 않습니다.' },
-      { text: '4. 서버 및 데이터는 무단 접근, 유출, 변조, 훼손을 방지하기 위해 합리적인 수준의 보안 조치를 적용합니다.' },
+      {
+        text: '1. 모든 데이터는 전송 시 HTTPS 등 암호화 통신을 통해 보호됩니다.',
+      },
+      {
+        text: '2. 회사는 내부 접근 권한을 최소화하여, 운영에 필요한 인원에 한해서만 데이터 접근을 허용합니다.',
+      },
+      {
+        text: '3. 회사는 사용자의 생체 정보, 건강 진단서, 주민등록번호 등 민감 정보를 수집하지 않습니다.',
+      },
+      {
+        text: '4. 서버 및 데이터는 무단 접근, 유출, 변조, 훼손을 방지하기 위해 합리적인 수준의 보안 조치를 적용합니다.',
+      },
     ],
   },
   {
@@ -127,7 +140,9 @@ const koreanSections: Section[] = [
     title: '아동의 개인정보 보호',
     items: [
       { text: '1. 본 앱은 만 14세 미만 아동을 대상으로 하지 않습니다.' },
-      { text: '2. 회사는 만 14세 미만 아동의 개인정보를 고의로 수집하지 않습니다.' },
+      {
+        text: '2. 회사는 만 14세 미만 아동의 개인정보를 고의로 수집하지 않습니다.',
+      },
       {
         text: '3. 부모 또는 법정대리인이 만 14세 미만 아동의 정보가 수집된 사실을 인지한 경우, 회사에 요청하면 관련 정보를 삭제합니다.',
       },
@@ -139,7 +154,9 @@ const koreanSections: Section[] = [
       {
         text: '1. 회사는 관련 법령, 서비스 내용 변경 등을 반영하기 위해 본 개인정보 처리방침을 수정할 수 있습니다.',
       },
-      { text: '2. 중요한 변경 사항이 있는 경우, 앱 내 공지 또는 기타 적절한 방법으로 사전에 안내합니다.' },
+      {
+        text: '2. 중요한 변경 사항이 있는 경우, 앱 내 공지 또는 기타 적절한 방법으로 사전에 안내합니다.',
+      },
     ],
   },
   {
@@ -172,15 +189,28 @@ const englishSections: Section[] = [
         text: '- Used only for technical and statistical purposes, not for advertising',
         isSubItem: true,
       },
-      { text: '2) App version, OS version, language settings, etc.', isSubItem: true },
+      {
+        text: '2) App version, OS version, language settings, etc.',
+        isSubItem: true,
+      },
       {
         text: '3) Anonymous statistical information such as error logs, crash logs, and usage patterns',
         isSubItem: true,
       },
+
       { text: '2. Information Provided Directly by the User' },
-      { text: '1) Text input (e.g., ingredient lists, product names, notes)', isSubItem: true },
-      { text: '2) Uploaded images (e.g., photos of ingredient labels)', isSubItem: true },
-      { text: 'This information is used solely for providing the food ingredient analysis features.' },
+      {
+        text: '1) Text input (e.g., ingredient lists, product names, notes)',
+        isSubItem: true,
+      },
+      {
+        text: '2) Uploaded images (e.g., photos of ingredient labels)',
+        isSubItem: true,
+      },
+      {
+        text: 'This information is used solely for providing the food ingredient analysis features.',
+      },
+
       { text: '3. Payment and Subscription Information' },
       {
         text: '1) Subscription product ID, transaction ID, receipt data (within the scope provided by the store)',
@@ -192,16 +222,26 @@ const englishSections: Section[] = [
       },
     ],
   },
+
   {
     title: 'Purposes of Collection and Use of Personal Data',
     items: [
-      { text: 'The collected information is used only for the following purposes:' },
+      {
+        text: 'The collected information is used only for the following purposes:',
+      },
       { text: '1) Providing food ingredient analysis and related results' },
-      { text: '2) Verifying subscription status and access rights, and providing paid features' },
-      { text: '3) Improving the service, analyzing errors, and enhancing stability' },
-      { text: '4) Performing statistical analysis and improving internal AI/algorithms using anonymized and de-identified data only' },
+      {
+        text: '2) Verifying subscription status and access rights, and providing paid features',
+      },
+      {
+        text: '3) Improving the service, analyzing errors, and enhancing stability',
+      },
+      {
+        text: '4) Performing statistical analysis and improving internal AI/algorithms using anonymized and de-identified data only',
+      },
     ],
   },
+
   {
     title: 'Retention and Use Period of Personal Data',
     items: [
@@ -222,22 +262,27 @@ const englishSections: Section[] = [
       },
     ],
   },
+
   {
     title: 'Provision of Personal Data to Third Parties',
     items: [
       {
-        text: '1. The company does not provide users' personal data to third parties, except where there is a legal basis.',
+        text: "1. The company does not provide users' personal data to third parties, except where there is a legal basis.",
       },
       {
         text: '2. However, the following cases may be exceptions:',
       },
-      { text: '1) Where the user has given explicit prior consent', isSubItem: true },
+      {
+        text: '1) Where the user has given explicit prior consent',
+        isSubItem: true,
+      },
       {
         text: '2) Where there is a lawful request from investigative authorities, courts, or other public institutions following proper legal procedures',
         isSubItem: true,
       },
     ],
   },
+
   {
     title: 'Processing Methods and Security Measures',
     items: [
@@ -255,6 +300,7 @@ const englishSections: Section[] = [
       },
     ],
   },
+
   {
     title: 'User Rights',
     items: [
@@ -272,16 +318,20 @@ const englishSections: Section[] = [
       },
     ],
   },
+
   {
-    title: 'Protection of Children's Personal Data',
+    title: "Protection of Children's Personal Data",
     items: [
       { text: '1. This App is not intended for children under the age of 14.' },
-      { text: '2. The company does not knowingly collect personal data from children under the age of 14.' },
+      {
+        text: '2. The company does not knowingly collect personal data from children under the age of 14.',
+      },
       {
         text: '3. If a parent or legal guardian becomes aware that personal data of a child under 14 has been collected, they may contact the company to request deletion, and the company will delete such data without undue delay.',
       },
     ],
   },
+
   {
     title: 'Changes to the Privacy Policy',
     items: [
@@ -293,6 +343,7 @@ const englishSections: Section[] = [
       },
     ],
   },
+
   {
     title: 'Data Protection Officer and Contact Information',
     items: [
@@ -338,9 +389,7 @@ const PrivacyPolicyScreen = () => {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.group}>
-          <Text size="md" muted>
-            {appLabel}
-          </Text>
+          <Text muted>{appLabel}</Text>
           {sections.map(renderSection)}
         </View>
       </ScrollView>
