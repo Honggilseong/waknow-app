@@ -73,7 +73,7 @@ export const ProductResultScreen = () => {
       contentContainerStyle={styles.container}
     >
       <Header title={t('result.header')} showBackButton />
-      <ProductInfo name={productName} />
+      {/* <ProductInfo name={productName} /> */}
       <ScoreCard score={score} />
       <IngredientsTopTabs
         ingredients={ingredients}

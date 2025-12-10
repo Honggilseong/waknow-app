@@ -16,6 +16,7 @@ import {
 import LoginScreen from '@/features/auth/screens/LoginScreen';
 import { useAuthSession } from '@/features/auth/hooks/useAuthSession';
 import { useSyncProfileOnAuth } from '@/features/auth/hooks/useSyncProfileOnAuth';
+import { useResetQueryCacheOnAuthChange } from '@/features/auth/hooks/useResetQueryCacheOnAuthChange';
 import TermsOfServiceScreen from '@/features/auth/screens/TermsOfServiceScreen';
 import PrivacyPolicyScreen from '@/features/auth/screens/PrivacyPolicyScreen';
 
@@ -63,6 +64,7 @@ const AuthRoutes = () => (
 export default function RootNavigation() {
   const { session, isLoading } = useAuthSession();
   useSyncProfileOnAuth(session);
+  useResetQueryCacheOnAuthChange(session);
 
   if (isLoading) {
     return (

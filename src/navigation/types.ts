@@ -18,6 +18,7 @@ export type HomeStackParamList = {
   ProductResultScreen: ProductResultParams;
   ProfileScreen: undefined;
   PremiumScreen: undefined;
+  AnalysisHistoryScreen: undefined;
 };
 
 export type ProfileStackParamList = {

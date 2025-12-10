@@ -17,9 +17,7 @@ const HomeScreen = () => {
   const isBusy = isLoading || isRefetching;
 
   const handleOpenHistory = () => {
-    navigation.navigate('ProfileStack', {
-      screen: 'AnalysisHistoryScreen',
-    } as never);
+    navigation.navigate('AnalysisHistoryScreen');
   };
 
   const handleOpenSession = (id: string) => {

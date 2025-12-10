@@ -34,6 +34,7 @@ const ScanScreen = () => {
   const [recognizedText, setRecognizedText] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isEditingText, setIsEditingText] = useState(false);
   const [selectedLanguage, setSelectedLanguage] =
     useState<ScanLanguageOption | null>(null);
   const [isLanguageModalVisible, setIsLanguageModalVisible] = useState(false);
@@ -91,6 +92,7 @@ const ScanScreen = () => {
     }
 
     if (!selectedLanguage) {
+      setIsEditingText(false);
       setIsLanguageModalVisible(true);
     }
   }, [isLoadingLanguage, normalizedPath, selectedLanguage]);
@@ -98,6 +100,7 @@ const ScanScreen = () => {
   useEffect(() => {
     if (!normalizedPath) {
       setIsLanguageModalVisible(false);
+      setIsEditingText(false);
     }
   }, [normalizedPath]);
 
@@ -149,6 +152,7 @@ const ScanScreen = () => {
       return;
     }
 
+    setIsEditingText(false);
     analyze(
       {
         rawText: text,
@@ -185,10 +189,12 @@ const ScanScreen = () => {
       setRecognizedText('');
       setError(null);
       setIsProcessing(false);
+      setIsEditingText(false);
       return;
     }
 
     let isCancelled = false;
+    setIsEditingText(false);
     setIsProcessing(true);
     setError(null);
     setRecognizedText('');
@@ -227,17 +233,30 @@ const ScanScreen = () => {
     [],
   );
 
+  const handleToggleEditing = useCallback(() => {
+    setIsEditingText(current => !current);
+  }, []);
+
+  const handleChangeRecognizedText = useCallback((value: string) => {
+    setRecognizedText(value);
+  }, []);
+
   return (
     <>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
         <Header title={t('scan.screen.title')} />
         {imageUri ? (
           <View style={styles.loadedContainer}>
-            <ScanPreview
-              imageUri={imageUri}
-              title={t('scan.preview.title')}
-              description={t('scan.preview.description')}
-            />
+            <View style={styles.previewWrapper}>
+              <ScanPreview
+                imageUri={imageUri}
+                title={t('scan.preview.title')}
+                description={t('scan.preview.description')}
+              />
+            </View>
 
             <ScanLanguageSelector
               selectedLanguage={selectedLanguage}
@@ -250,6 +269,9 @@ const ScanScreen = () => {
               error={error}
               onSubmit={handleSubmit}
               isSubmitting={isSubmitting}
+              isEditing={isEditingText}
+              onToggleEditing={handleToggleEditing}
+              onChangeText={handleChangeRecognizedText}
             />
           </View>
         ) : (
@@ -278,13 +300,17 @@ export default ScanScreen;
 const styles = StyleSheet.create(theme => ({
   content: {
     flexGrow: 1,
+    paddingHorizontal: theme.spacing.md,
     paddingBottom: theme.spacing.lg,
   },
   loadedContainer: {
     flex: 1,
-    alignItems: 'center',
-    alignContent: 'center',
-    justifyContent: 'center',
+    width: '100%',
+    alignItems: 'stretch',
+    alignContent: 'stretch',
     gap: theme.spacing.md,
+  },
+  previewWrapper: {
+    alignItems: 'center',
   },
 }));

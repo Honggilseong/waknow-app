@@ -22,44 +22,43 @@ export const ScanLanguageSelector = ({
   const label = selectedLanguage
     ? t(selectedLanguage.translationKey)
     : t('scan.language.notSelected');
+  const actionLabel = selectedLanguage
+    ? t('scan.language.change')
+    : t('scan.language.choose');
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.card }]}>
-      <View style={styles.textContainer}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint={t('scan.language.tapHint')}
+      onPress={onPressChange}
+      style={({ pressed }) => [
+        styles.container,
+        {
+          backgroundColor: theme.colors.card,
+          borderColor: theme.colors.border,
+          opacity: pressed ? 0.96 : 1,
+        },
+      ]}
+    >
+      <View style={styles.headerRow}>
         <Text weight="semibold">{t('scan.language.cardTitle')}</Text>
-        <Text color="secondary" size="sm" style={styles.description}>
-          {selectedLanguage
-            ? t('scan.language.cardSubtitle', { language: label })
-            : t('scan.language.cardDescription')}
+        <Text weight="semibold" style={{ color: theme.colors.primary }}>
+          {actionLabel}
         </Text>
       </View>
-      <Pressable
-        onPress={onPressChange}
-        style={({ pressed }) => [
-          styles.changeButton,
+
+      <View
+        style={[
+          styles.languageChip,
           {
-            borderColor: theme.colors.border,
             backgroundColor: theme.colors.background,
-            opacity: pressed ? 0.9 : 1,
+            borderColor: theme.colors.border,
           },
         ]}
       >
-        <Text
-          weight="semibold"
-          style={{ color: theme.colors.primary }}
-        >
-          {selectedLanguage
-            ? t('scan.language.change')
-            : t('scan.language.choose')}
-        </Text>
-      </Pressable>
-
-      <View style={styles.selectedPill}>
-        <Text weight="semibold" size="sm">
-          {label}
-        </Text>
+        <Text weight="semibold">{label}</Text>
       </View>
-    </View>
+    </Pressable>
   );
 };
 
@@ -69,27 +68,17 @@ const styles = StyleSheet.create(theme => ({
     padding: theme.spacing.md,
     borderRadius: theme.radius.lg,
     borderWidth: 1,
-    borderColor: theme.colors.border,
-    gap: theme.spacing.sm,
+    gap: theme.spacing.md,
   },
-  textContainer: {
-    gap: 4,
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
   },
-  description: {
-    lineHeight: 20,
-  },
-  changeButton: {
-    alignSelf: 'flex-start',
-    paddingVertical: theme.spacing.xs,
+  languageChip: {
     paddingHorizontal: theme.spacing.md,
+    paddingVertical: theme.spacing.xs,
     borderRadius: theme.radius.md,
     borderWidth: 1,
-  },
-  selectedPill: {
-    alignSelf: 'flex-start',
-    paddingVertical: theme.spacing.xs,
-    paddingHorizontal: theme.spacing.sm,
-    borderRadius: theme.radius.sm,
-    backgroundColor: theme.colors.background,
   },
 }));

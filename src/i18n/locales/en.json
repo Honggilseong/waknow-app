@@ -195,6 +195,7 @@
       "modalDescription": "Select the text language for this photo. We'll reuse it next time.",
       "optionHint": "Use this language for text recognition.",
       "remember": "We remember your choice for future scans.",
+      "tapHint": "Tap to change language.",
       "options": {
         "english": "English",
         "korean": "Korean",
@@ -217,6 +218,9 @@
     },
     "camera": {
       "title": "Take a photo",
+      "overlayTitle": "Capture the label",
+      "alignLabel": "Line up the ingredient label inside the frame",
+      "captureTip": "Tip: Avoid glare and take a clear shot for better results.",
       "preparing": "Preparing camera...",
       "permissionTitle": "Camera permission needed",
       "permissionDescription": "Please allow camera access in settings.",
@@ -228,6 +232,11 @@
     "result": {
       "title": "Extracted text",
       "description": "Text recognized from your photo.",
+      "bodyTitle": "Captured text",
+      "edit": "Edit",
+      "saveEdits": "Save",
+      "editHint": "Fix anything that looks off before analyzing.",
+      "editPlaceholder": "Make quick fixes to the captured text.",
       "processing": "Reading text...",
       "error": "Couldn't read text from this image.",
       "empty": "No text detected yet. Try a clearer shot."

@@ -14,12 +14,13 @@ import {
 } from 'react-native-vision-camera';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useFocusEffect } from '@react-navigation/native';
-import { CaretLeftIcon } from 'phosphor-react-native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import ImageCropPicker, { ImageOrVideo } from 'react-native-image-crop-picker';
 
 import { Text } from '@/components/Text';
 import { ScanStackParamList } from '@/navigation/types';
+import { ScanCaptureOverlay } from './components/ScanCaptureOverlay';
 
 type Props = NativeStackScreenProps<ScanStackParamList, 'CameraCapture'>;
 
@@ -27,6 +28,7 @@ const CameraCaptureScreen = ({ navigation }: Props) => {
   const { theme } = useUnistyles();
   const device = useCameraDevice('back');
   const cameraRef = useRef<Camera>(null);
+  const isFocused = useIsFocused();
   const [permission, setPermission] = useState<CameraPermissionStatus>();
   const [isCapturing, setIsCapturing] = useState(false);
   const [captureError, setCaptureError] = useState<string | null>(null);
@@ -82,6 +84,21 @@ const CameraCaptureScreen = ({ navigation }: Props) => {
     return path;
   }, []);
 
+  const navigateToScanScreen = useCallback(
+    (uri: string) => {
+      navigation.reset({
+        index: 0,
+        routes: [
+          {
+            name: 'ScanScreen',
+            params: { imageUri: uri },
+          },
+        ],
+      });
+    },
+    [navigation],
+  );
+
   const handleTakePhoto = useCallback(async () => {
     if (!cameraRef.current || !device || permission !== 'granted') {
       setCaptureError(t('scan.camera.captureError'));
@@ -96,25 +113,53 @@ const CameraCaptureScreen = ({ navigation }: Props) => {
       });
       const uri = formatImageUri(photo.path);
 
-      navigation.reset({
-        index: 0,
-        routes: [
-          {
-            name: 'ScanScreen',
-            params: { imageUri: uri },
-          },
-        ],
-      });
+      navigateToScanScreen(uri);
     } catch {
       setCaptureError(t('scan.camera.captureError'));
     } finally {
       setIsCapturing(false);
     }
-  }, [device, formatImageUri, navigation, permission, t]);
+  }, [device, formatImageUri, navigateToScanScreen, permission, t]);
+
+  const handlePickFromLibrary = useCallback(async () => {
+    setCaptureError(null);
+    try {
+      const picked = await ImageCropPicker.openPicker({
+        mediaType: 'photo',
+        cropping: false,
+      });
+      const image: ImageOrVideo | undefined = Array.isArray(picked)
+        ? picked[0]
+        : picked;
+      const imageUri = image?.path ?? image?.sourceURL;
+
+      if (imageUri) {
+        navigateToScanScreen(formatImageUri(imageUri));
+      }
+    } catch (error) {
+      const pickerError = error as { code?: string };
+      if (pickerError.code === 'E_PICKER_CANCELLED') {
+        return;
+      }
+      setCaptureError(t('scan.camera.captureError'));
+    }
+  }, [formatImageUri, navigateToScanScreen, t]);
 
   const handleRequestPermission = useCallback(() => {
     Linking.openSettings();
   }, []);
+
+  const handleClose = useCallback(() => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'ScanScreen' }],
+    });
+  }, [navigation]);
 
   if (!device) {
     return (
@@ -175,67 +220,20 @@ const CameraCaptureScreen = ({ navigation }: Props) => {
         ref={cameraRef}
         style={styles.camera}
         device={device}
-        isActive
+        isActive={isFocused && permission === 'granted'}
         photo
       />
 
-      <SafeAreaView style={styles.overlay} edges={['top']}>
-        <View style={styles.topBar}>
-          <Pressable
-            onPress={() => navigation.goBack()}
-            style={({ pressed }) => [
-              styles.backButton,
-              {
-                opacity: pressed ? 0.8 : 1,
-                backgroundColor: theme.colors.background + '80',
-              },
-            ]}
-          >
-            <CaretLeftIcon
-              size={20}
-              color={theme.colors.textPrimary}
-              weight="bold"
-            />
-          </Pressable>
-          <Text weight="semibold" style={styles.title}>
-            {t('scan.camera.title')}
-          </Text>
-          <View style={styles.iconButton} />
-        </View>
-      </SafeAreaView>
-
-      {captureError ? (
-        <SafeAreaView edges={['bottom']} style={styles.errorContainer}>
-          <Text color="danger" weight="semibold" style={styles.errorText}>
-            {captureError}
-          </Text>
-        </SafeAreaView>
-      ) : null}
-
-      <View style={styles.bottomBar}>
-        <Pressable
-          onPress={handleTakePhoto}
-          disabled={isCapturing}
-          style={({ pressed }) => [
-            styles.shutterOuter,
-            {
-              borderColor: theme.colors.card,
-              transform: [{ scale: pressed && !isCapturing ? 0.96 : 1 }],
-            },
-          ]}
-        >
-          {isCapturing ? (
-            <ActivityIndicator color={theme.colors.textPrimary} />
-          ) : (
-            <View
-              style={[
-                styles.shutterInner,
-                { backgroundColor: theme.colors.primary },
-              ]}
-            />
-          )}
-        </Pressable>
-      </View>
+      <ScanCaptureOverlay
+        title={t('scan.camera.overlayTitle')}
+        guidance={t('scan.camera.alignLabel')}
+        tip={t('scan.camera.captureTip')}
+        errorMessage={captureError}
+        isCapturing={isCapturing}
+        onClose={handleClose}
+        onShutterPress={handleTakePhoto}
+        onPickFromLibrary={handlePickFromLibrary}
+      />
     </View>
   );
 };
@@ -254,63 +252,6 @@ const styles = StyleSheet.create(theme => ({
     right: 0,
     bottom: 0,
   },
-  overlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-  },
-  topBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: theme.spacing.lg,
-    paddingTop: theme.spacing.sm,
-  },
-  bottomBar: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingBottom: theme.spacing.lg,
-    alignItems: 'center',
-  },
-  shutterOuter: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    borderWidth: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#00000080',
-  },
-  shutterInner: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-  },
-  iconButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  backButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 36,
-    paddingHorizontal: theme.spacing.sm,
-    borderRadius: 18,
-  },
-  title: {
-    color: theme.colors.textPrimary,
-  },
-  backLabel: {
-    color: theme.colors.textPrimary,
-    marginLeft: 6,
-  },
   fallback: {
     flex: 1,
     alignItems: 'center',
@@ -328,16 +269,6 @@ const styles = StyleSheet.create(theme => ({
     color: '#fff',
   },
   permissionDescription: {
-    textAlign: 'center',
-  },
-  errorContainer: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    padding: theme.spacing.md,
-  },
-  errorText: {
     textAlign: 'center',
   },
 }));
