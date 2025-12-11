@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Header, ScrollView } from '@/components';
+import { Header, ScrollView, Text } from '@/components';
 import { useAppRoute } from '@/navigation/hooks';
 import ProductInfo from './components/ProductInfo';
 import { ScoreCard } from './components/ScoreCard';
@@ -81,6 +81,9 @@ export const ProductResultScreen = () => {
         error={isError ? t('profile.history.error') : null}
         onRetry={isError ? refetch : undefined}
       />
+      <Text color="secondary" size="sm" style={styles.disclaimer}>
+        {t('result.disclaimer')}
+      </Text>
     </ScrollView>
   );
 };
@@ -88,5 +91,11 @@ export const ProductResultScreen = () => {
 const styles = StyleSheet.create(theme => ({
   container: {
     paddingBottom: theme.spacing.lg,
+  },
+  disclaimer: {
+    marginTop: theme.spacing.lg,
+    paddingHorizontal: theme.spacing.lg,
+    textAlign: 'center',
+    lineHeight: 20,
   },
 }));

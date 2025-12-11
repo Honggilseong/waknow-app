@@ -130,7 +130,7 @@ const AddAllergyScreen = () => {
         />
       </View>
 
-      <View style={styles.section}>
+      {/* <View style={styles.section}>
         <Text weight="semibold" style={styles.sectionTitle}>
           {t('profile.addAllergy.customPrompt')}
         </Text>
@@ -139,7 +139,7 @@ const AddAllergyScreen = () => {
           onChange={setCustomAllergy}
           onSubmit={() => handleAddAllergy(customAllergy)}
         />
-      </View>
+      </View> */}
 
       <Button title={t('profile.addAllergy.submit')} style={styles.ctaButton} />
     </ScrollView>

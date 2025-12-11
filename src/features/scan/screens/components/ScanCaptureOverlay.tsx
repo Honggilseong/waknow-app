@@ -118,29 +118,31 @@ export const ScanCaptureOverlay = ({
         </View>
 
         <View style={styles.controls}>
-          <Pressable
-            disabled={!onPickFromLibrary || disableActions}
-            onPress={onPickFromLibrary}
-            hitSlop={8}
-            style={({ pressed }) => [
-              styles.galleryButton,
-              {
-                backgroundColor: '#1F1F1FB3',
-                opacity:
-                  disableActions || !onPickFromLibrary
-                    ? 0.45
-                    : pressed
-                    ? 0.85
-                    : 1,
-              },
-            ]}
-          >
-            <ImageSquareIcon
-              size={28}
-              color={theme.colors.textPrimary}
-              weight="fill"
-            />
-          </Pressable>
+          <View style={styles.sideButtonSlot}>
+            <Pressable
+              disabled={!onPickFromLibrary || disableActions}
+              onPress={onPickFromLibrary}
+              hitSlop={8}
+              style={({ pressed }) => [
+                styles.galleryButton,
+                {
+                  backgroundColor: '#1F1F1FB3',
+                  opacity:
+                    disableActions || !onPickFromLibrary
+                      ? 0.45
+                      : pressed
+                      ? 0.85
+                      : 1,
+                },
+              ]}
+            >
+              <ImageSquareIcon
+                size={28}
+                color={theme.colors.textPrimary}
+                weight="fill"
+              />
+            </Pressable>
+          </View>
 
           <Pressable
             onPress={onShutterPress}
@@ -166,6 +168,8 @@ export const ScanCaptureOverlay = ({
               />
             )}
           </Pressable>
+
+          <View style={styles.sideButtonSlot} />
         </View>
       </SafeAreaView>
     </View>
@@ -282,7 +286,14 @@ const styles = StyleSheet.create(theme => ({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: theme.spacing.xl,
+    paddingHorizontal: theme.spacing.lg,
+  },
+  sideButtonSlot: {
+    width: GALLERY_BUTTON_SIZE,
+    height: GALLERY_BUTTON_SIZE,
+    marginHorizontal: theme.spacing.xl / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   galleryButton: {
     width: GALLERY_BUTTON_SIZE,

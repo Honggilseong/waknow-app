@@ -168,7 +168,8 @@
       "loading": "Loading ingredients...",
       "error": "Failed to load ingredients.",
       "empty": "No ingredients to show."
-    }
+    },
+    "disclaimer": "This information does not represent professional advice. Always consult a qualified expert."
   },
   "navigation": {
     "home": "Home",
