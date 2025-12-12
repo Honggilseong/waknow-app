@@ -5,7 +5,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 
-import { Button, Card, CommonSafeArea, Text } from '@/components';
+import { Card, CommonSafeArea, Text } from '@/components';
+import { SocialLoginButton } from '@/features/auth/components/SocialLoginButton';
 import { useAppleSignIn } from '../hooks/useAppleSignIn';
 import { useGoogleSignIn } from '../hooks/useGoogleSignIn';
 import { AuthStackParamList } from '@/navigation/types';
@@ -30,6 +31,20 @@ const LoginScreen = () => {
   const error = useMemo(
     () => appleError ?? googleError,
     [appleError, googleError],
+  );
+  const googleButtonTitle = useMemo(
+    () =>
+      isGoogleLoading
+        ? t('auth.login.google.connecting')
+        : t('auth.login.google.continue'),
+    [isGoogleLoading, t],
+  );
+  const appleButtonTitle = useMemo(
+    () =>
+      isAppleLoading
+        ? t('auth.login.apple.connecting')
+        : t('auth.login.apple.continue'),
+    [isAppleLoading, t],
   );
 
   const handleOpenTerms = useCallback(() => {
@@ -68,26 +83,21 @@ const LoginScreen = () => {
             </Text>
           ) : null}
 
-          <Button
-            title={
-              isGoogleLoading
-                ? t('auth.login.google.connecting')
-                : t('auth.login.google.continue')
-            }
+          <SocialLoginButton
+            provider="google"
+            title={googleButtonTitle}
             onPress={signInWithGoogle}
+            isLoading={isGoogleLoading}
             disabled={isLoading}
-            style={styles.button}
             testID="google-signin-button"
           />
-          <Button
-            title={
-              isAppleLoading
-                ? t('auth.login.apple.connecting')
-                : t('auth.login.apple.continue')
-            }
+
+          <SocialLoginButton
+            provider="apple"
+            title={appleButtonTitle}
             onPress={signInWithApple}
+            isLoading={isAppleLoading}
             disabled={isLoading}
-            style={styles.button}
             testID="apple-signin-button"
           />
         </Card>
@@ -138,9 +148,6 @@ const styles = StyleSheet.create(theme => ({
   },
   cardTitle: {
     marginBottom: theme.spacing.xs,
-  },
-  button: {
-    marginTop: theme.spacing.sm,
   },
   error: {
     marginTop: theme.spacing.sm,
