@@ -27,6 +27,16 @@ Deno.serve(async req => {
       return jsonRes({ error: 'Missing required fields' }, 400);
     }
 
+    // 사용자 알러지 목록 조회
+    const { data: userAllergyRows, error: userAllergyErr } = await supabase
+      .from<{ code: string }>('user_allergies')
+      .select('code')
+      .eq('user_id', user_id);
+
+    if (userAllergyErr) throw userAllergyErr;
+
+    const userAllergies = (userAllergyRows ?? []).map(row => row.code);
+
     // ----------------------------------------------
     // 1) GPT 분석
     // ----------------------------------------------
@@ -36,11 +46,17 @@ Extract ingredients from this text and classify them as:
 - warning (possible irritation)
 - safe (normal)
 
+User allergies: ${userAllergies.length ? userAllergies.join(', ') : 'none'}
+
 Return ONLY a JSON array:
 [
-  { "name": "...", "type": "danger", "reason": "..." },
-  { "name": "...", "type": "safe" }
+  { "name": "...", "type": "danger", "reason": "...", "matched_allergies": ["..."] },
+  { "name": "...", "type": "safe", "matched_allergies": [] }
 ]
+
+Rules:
+- If an ingredient matches any user allergy, set type="danger" and include those codes in matched_allergies.
+- matched_allergies must always be an array (possibly empty).
 
 Text:
 ${raw_text}
@@ -54,12 +70,18 @@ ${raw_text}
 
     const parsed = JSON.parse(completion.choices[0].message.content);
     const ingredients = parsed.ingredients ?? parsed;
+    const normalizedIngredients = ingredients.map((i: any) => ({
+      ...i,
+      matched_allergies: Array.isArray(i.matched_allergies)
+        ? i.matched_allergies
+        : [],
+    }));
 
     // ----------------------------------------------
     // 2) 위험도 계산
     // ----------------------------------------------
-    const dangerCount = ingredients.filter(i => i.type === 'danger').length;
-    const warningCount = ingredients.filter(i => i.type === 'warning').length;
+    const dangerCount = normalizedIngredients.filter(i => i.type === 'danger').length;
+    const warningCount = normalizedIngredients.filter(i => i.type === 'warning').length;
 
     const score = Math.max(0, 100 - dangerCount * 20 - warningCount * 10);
 
@@ -85,7 +107,7 @@ ${raw_text}
     // ----------------------------------------------
     // 4) 성분 저장
     // ----------------------------------------------
-    const ingredientRows = ingredients.map((i: any) => ({
+    const ingredientRows = normalizedIngredients.map((i: any) => ({
       session_id: session.id,
       name: i.name,
       type: i.type,
@@ -104,7 +126,7 @@ ${raw_text}
     return jsonRes({
       success: true,
       session,
-      ingredients: ingredientRows,
+      ingredients: normalizedIngredients,
     });
   } catch (err) {
     return jsonRes({ error: err.message }, 500);

@@ -12,7 +12,7 @@ export type AllergyOption = {
 type FrequentAllergyListProps = {
   options: AllergyOption[];
   selected: string[];
-  onToggle: (label: string) => void;
+  onToggle: (id: string) => void;
 };
 
 export const FrequentAllergyList = ({
@@ -23,7 +23,7 @@ export const FrequentAllergyList = ({
   return (
     <View style={styles.chipGrid}>
       {options.map(option => {
-        const isSelected = selected.includes(option.label);
+        const isSelected = selected.includes(option.id);
 
         return (
           <AllergyChip
@@ -31,7 +31,7 @@ export const FrequentAllergyList = ({
             label={option.label}
             icon={option.icon}
             isSelected={isSelected}
-            onPress={() => onToggle(option.label)}
+            onPress={() => onToggle(option.id)}
             testID={`frequent-allergy-${option.id}`}
           />
         );

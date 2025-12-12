@@ -85,6 +85,13 @@
       "customPlaceholder": "Enter manually",
       "customButton": "Add",
       "submit": "Done",
+      "saving": "Saving...",
+      "loading": "Loading your allergies...",
+      "loadError": "We couldn't load your allergy list. Please try again.",
+      "retry": "Retry",
+      "saveSuccess": "Your allergies were updated.",
+      "saveError": "We couldn't save your allergies. Please try again.",
+      "unauthenticated": "Sign in to manage your allergies.",
       "remove": "Remove {{label}}",
       "options": {
         "egg": "Egg",
