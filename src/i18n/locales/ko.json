@@ -85,6 +85,13 @@
       "customPlaceholder": "직접 입력해 주세요",
       "customButton": "추가",
       "submit": "선택 완료",
+      "saving": "저장 중...",
+      "loading": "알레르기 정보를 불러오는 중이에요...",
+      "loadError": "알레르기 정보를 가져오지 못했어요. 다시 시도해 주세요.",
+      "retry": "다시 시도",
+      "saveSuccess": "알레르기 정보가 저장되었어요.",
+      "saveError": "알레르기 정보를 저장하지 못했어요. 다시 시도해 주세요.",
+      "unauthenticated": "로그인 후 알레르기 정보를 관리할 수 있어요.",
       "remove": "{{label}} 삭제",
       "options": {
         "egg": "계란",

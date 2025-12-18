@@ -6,8 +6,8 @@ import { Text } from '@/components';
 import { useTranslation } from 'react-i18next';
 
 type SelectedAllergyListProps = {
-  items: string[];
-  onRemove: (label: string) => void;
+  items: { id: string; label: string }[];
+  onRemove: (id: string) => void;
 };
 
 export const SelectedAllergyList = ({
@@ -28,9 +28,9 @@ export const SelectedAllergyList = ({
     <View style={styles.list}>
       {items.map(item => (
         <SelectedAllergyItem
-          key={item}
-          label={item}
-          onRemove={() => onRemove(item)}
+          key={item.id}
+          label={item.label}
+          onRemove={() => onRemove(item.id)}
         />
       ))}
     </View>
