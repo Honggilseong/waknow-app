@@ -1,97 +1,46 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+## Waknow – 알레르기 성분 AI 스캐너
 
-# Getting Started
+카메라 한 번으로 제품 성분을 읽고, 개인화된 위험도를 알려주는 React Native 앱입니다. VisionCamera + ML Kit로 텍스트를 추출하고, Supabase Edge Function에서 OpenAI로 분석해 알레르기 위험도를 계산합니다.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+### 주요 기능
 
-## Step 1: Start Metro
+- 이미지 스캔 & OCR: VisionCamera 촬영·앨범 업로드 후 ML Kit로 다국어 성분표 인식.
+- AI 성분 분석: Supabase Functions(`supabase/functions/analyze`)에서 GPT로 성분 위험도(`safe/warning/danger`) 분류 및 안전지수 산출.
+- 개인화 알레르기 관리: 내 알레르기 코드 등록/수정, 분석 시 자동 매칭.
+- 결과 히스토리: 분석 세션 저장 후 홈/프로필에서 이전 결과 재확인.
+- 멀티 로그인 & 국가화: Google/Apple 로그인, i18next 기반 한·영 전환.
+- 프리미엄 플로우: 일일 조회 제한 확대 등 구독 진입점 구성.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 기술 스택
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- App: React Native 0.82, TypeScript, React Navigation, Unistyles, Zustand
+- Data: React Query, Supabase(Auth/DB/Edge Functions)
+- ML/AI: `react-native-vision-camera`, `@react-native-ml-kit/text-recognition`, OpenAI(chat completions)
+- Infra: Supabase Functions(Deno)로 백엔드 최소화, `.env`는 `react-native-config`로 주입
+- Test/Lint: Jest(@testing-library/react-native), ESLint, Prettier
 
-```sh
-# Using npm
-npm start
+### 화면 흐름 요약
 
-# OR using Yarn
-yarn start
+1. 촬영/업로드 → 2) 언어 선택 후 OCR → 3) 텍스트 편집 → 4) Supabase Function으로 분석 요청 → 5) 안전지수·위험 성분·알레르기 매칭 결과 노출 → 6) 히스토리에 세션 저장
+
+### 프로젝트 구조
+
+- `src/features/scan`: 카메라 캡처, OCR, 분석 요청 플로우
+- `src/features/common/screens/product-result`: 성분 결과/안전지수 UI
+- `src/features/profile`: 분석 기록, 알레르기 관리, 설정
+- `src/features/auth`: Google/Apple 기반 Supabase 인증
+- `supabase/functions/analyze`: GPT로 성분 위험도 계산 및 세션/성분 저장
+
+### 환경 변수 (`.env.*` 예시)
+
 ```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+ENV=Development
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_ANALYZE_FUNCTION=analyze-test   # 미지정 시 dev/prod에 따라 fallback
+GOOGLE_WEB_CLIENT_ID=
+GOOGLE_ISO_CLIENT_ID=
+APPLE_SERVICE_ID=
+APPLE_REDIRECT_URI=
+OPENAI_API_KEY=
 ```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
